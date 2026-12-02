@@ -9,7 +9,10 @@ local config_dir = (os.getenv("XDG_CONFIG_HOME") or os.getenv("HOME") .. "/.conf
 dofile(config_dir .. "/regular/startup.lua")
 
 hl.on("hyprland.start", function()
-	hl.exec_cmd("hyprpm reload -n")
+	-- After a Hyprland upgrade, hyprpm can only rebuild plugins once the new
+	-- version is actually running (it compares the running compositor's commit
+	-- with the installed headers), so update here, then load.
+	hl.exec_cmd("hyprpm update -n && hyprpm reload -n")
 	hl.exec_cmd("discord")
 	hl.exec_cmd("steam")
 end)
