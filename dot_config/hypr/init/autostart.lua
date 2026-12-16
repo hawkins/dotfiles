@@ -14,5 +14,6 @@ hl.on("hyprland.start", function()
 	-- with the installed headers), so update here, then load.
 	hl.exec_cmd("hyprpm update -n && hyprpm reload -n")
 	hl.exec_cmd("discord")
-	hl.exec_cmd("steam")
+	-- A stale steam.pid (unclean shutdown) makes Steam think it's already running and exit.
+	hl.exec_cmd("rm -f $HOME/.steam/steam.pid && steam")
 end)
