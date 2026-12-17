@@ -297,3 +297,33 @@ hl.window_rule({
 hl.layer_rule({ match = { namespace = "rofi" }, blur = true, ignore_alpha = 0 })
 hl.layer_rule({ match = { namespace = "notifications" }, blur = true, ignore_alpha = 0 })
 hl.layer_rule({ match = { namespace = "quickshell:overview" }, blur = true, ignore_alpha = 0.5 })
+
+-- Exiled Exchange 2 overlay
+hl.window_rule({
+	name = "exiled-exchange-2",
+	match = { class = "^[Ee]xiled-[Ee]xchange-2$" },
+	float = true,
+	workspace = "2",
+	no_initial_focus = true,
+	no_blur = true,
+	no_shadow = true,
+	no_anim = true,
+	border_size = 0,
+	rounding = 0,
+	opacity = "1.0 override 1.0 override",
+})
+
+-- LazyPoe2 overlay and labels windows (the main settings window stays a normal window)
+hl.window_rule({
+	name = "lazypoe2-overlay",
+	match = { class = "^[Ll]azy-poe2$", title = "^LazyPoe2 (Overlay|Labels)$" },
+	float = true,
+	workspace = "2",
+	no_initial_focus = true,
+	no_blur = true,
+	no_shadow = true,
+	no_anim = true,
+	border_size = 0,
+	rounding = 0,
+	opacity = "1.0 override 1.0 override",
+})
