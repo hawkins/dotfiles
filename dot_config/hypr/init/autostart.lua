@@ -14,6 +14,7 @@ hl.on("hyprland.start", function()
 	-- with the installed headers), so update here, then load.
 	hl.exec_cmd("hyprpm update -n && hyprpm reload -n")
 	hl.exec_cmd("discord")
-	-- A stale steam.pid/steam.pipe (unclean shutdown) makes Steam think it's already running and exit.
-	hl.exec_cmd("rm -f $HOME/.steam/steam.pid $HOME/.steam/steam.pipe && steam")
+	-- At login Steam's stage 2 can race its update-UI child (which still holds steam.pipe open),
+	-- decide Steam is already running and exit. Retry once if no client came up.
+	hl.exec_cmd("steam; sleep 5; pgrep -x steamwebhelper >/dev/null || steam")
 end)
