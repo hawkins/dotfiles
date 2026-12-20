@@ -15,3 +15,5 @@ backups/** # ignore the contents of backups folder but not the folder itself
 zsh     # Ignore zsh/config zsh/aliases etc because these are sourced from $DOTFILES/zsh/config
 .install.sh
 .update.sh
+
+.config/rofi/.current_wallpaper # symlink rewritten on wallpaper change
