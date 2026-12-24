@@ -10,6 +10,9 @@ export PATH="/usr/local/bin:/usr/bin:/var/lib/flatpak/exports/bin:/usr/bin/site_
 # TODO: Clean up this hellish path
 export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/Users/hawkins/Documents/Games:/usr/local/texlive/2017/bin/x86_64-darwin:/usr/local/go/bin:/usr/local/go:/opt/metasploit-framework/bin:/Users/hawkins/go/src/github.com/huydx/hget/bin:$PATH"
 
+# Homebrew (Apple Silicon); must come after the PATH lines above so it beats /usr/local
+[[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+
 # Load other ZSH config files
 source $DOTFILES/zsh/aliases
 source $DOTFILES/zsh/environment
